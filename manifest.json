@@ -1,0 +1,48 @@
+{
+  "name": "E-ABSENSI RM MAKWO",
+  "short_name": "E-ABSENSI",
+  "description": "Sistem Absensi Digital untuk Rumah Makan",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#4CAF50",
+  "background_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%234CAF50' width='192' height='192'/><text x='96' y='140' font-size='120' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>📱</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%234CAF50' width='512' height='512'/><text x='256' y='400' font-size='300' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>📱</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": ["productivity"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect fill='%23F5F5F5' width='540' height='720'/><rect fill='%234CAF50' width='540' height='100'/><text x='270' y='60' text-anchor='middle' font-size='40' fill='white' font-family='Arial'>E-ABSENSI</text></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Absen Masuk",
+      "short_name": "Masuk",
+      "description": "Absen masuk dengan camera",
+      "url": "/?action=absen-masuk",
+      "icons": [{"src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text>📷</text></svg>", "sizes": "192x192"}]
+    },
+    {
+      "name": "Lihat Riwayat",
+      "short_name": "Riwayat",
+      "description": "Lihat riwayat absensi",
+      "url": "/?action=riwayat",
+      "icons": [{"src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text>📅</text></svg>", "sizes": "192x192"}]
+    }
+  ]
+}

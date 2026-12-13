@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4CAF50">
+  <title>E-ABSENSI RM MAKWO</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-primary: #4CAF50;
+      --color-secondary: #2196F3;
+      --color-warning: #FFC107;
+      --color-danger: #F44336;
+      --color-success: #4CAF50;
+      --color-bg-light: #F5F5F5;
+      --color-bg-card: #FFFFFF;
+      --color-border: #E0E0E0;
+      --color-text: #333333;
+      --color-text-secondary: #9E9E9E;
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --shadow: 0 2px 4px rgba(0,0,0,0.1);
+      --shadow-lg: 0 4px 8px rgba(0,0,0,0.15);
+      --transition: all 200ms cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* Dark mode */
+    body.dark-mode {
+      --color-bg-light: #121212;
+      --color-bg-card: #1E1E1E;
+      --color-text: #FFFFFF;
+      --color-text-secondary: #B0B0B0;
+      --color-border: #333333;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--color-bg-light);
+      color: var(--color-text);
+      transition: background-color 300ms, color 300ms;
+    }
+
+    /* ===== LAYOUT ===== */
+    body {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: white;
+      padding: var(--space-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .header-actions button {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 12px;
+      transition: var(--transition);
+    }
+
+    .header-actions button:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--color-bg-card);
+      border-bottom: 1px solid var(--color-border);
+      overflow-x: auto;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      padding: var(--space-sm) var(--space-md);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-tab.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--space-lg);
+    }
+
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--color-bg-card);
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-around;
+      z-index: 100;
+    }
+
+    .bottom-nav-item {
+      flex: 1;
+      padding: var(--space-md) var(--space-sm);
+      text-align: center;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      transition: var(--transition);
+    }
+
+    .bottom-nav-item.active {
+      color: var(--color-primary);
+    }
+
+    @media (max-width: 767px) {
+      .shell {
+        padding-bottom: 60px;
+      }
+      .bottom-nav {
+        display: flex;
+      }
+    }
+
+    /* ===== CARDS & COMPONENTS ===== */
+    .card {
+      background: var(--color-bg-card);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+      color: var(--color-text);
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      margin-top: var(--space-sm);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .stat-box {
+      background: var(--color-bg-card);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-box-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin: var(--space-md) 0;
+    }
+
+    .stat-box-label {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      white-space: nowrap;
+      min-height: 48px;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #45a049;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: var(--color-secondary);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #0b7dda;
+    }
+
+    .btn-danger {
+      background: var(--color-danger);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #da190b;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 12px;
+      min-height: 36px;
+    }
+
+    /* ===== FORM ELEMENTS ===== */
+    .form-group {
+      margin-bottom: var(--space-lg);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+      color: var(--color-text);
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: var(--space-md);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      background: var(--color-bg-card);
+      color: var(--color-text);
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* ===== TABLE ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--color-bg-light);
+      padding: var(--space-md);
+      text-align: left;
+      font-weight: 600;
+      color: var(--color-text);
+      border-bottom: 2px solid var(--color-border);
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    tr:hover {
+      background: var(--color-bg-light);
+    }
+
+    /* ===== BADGE ===== */
+    .badge {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-success { background: rgba(76, 175, 80, 0.2); color: var(--color-success); }
+    .badge-warning { background: rgba(255, 193, 7, 0.2); color: #FFC107; }
+    .badge-danger { background: rgba(244, 67, 54, 0.2); color: var(--color-danger); }
+    .badge-info { background: rgba(33, 150, 243, 0.2); color: var(--color-secondary); }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--color-bg-card);
+      border-radius: var(--radius-md);
+      max-width: 500px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 300ms ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      padding: var(--space-lg);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--color-text-secondary);
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: var(--space-lg);
+    }
+
+    .modal-footer {
+      padding: var(--space-lg);
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      gap: var(--space-md);
+      justify-content: flex-end;
+    }
+
+    /* ===== LOADING & SPINNER ===== */
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid var(--color-border);
+      border-top-color: var(--color-primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .skeleton {
+      background: linear-gradient(90deg, var(--color-bg-light) 25%, var(--color-bg-card) 50%, var(--color-bg-light) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 767px) {
+      .header {
+        padding: var(--space-md);
+      }
+
+      .header h1 {
+        font-size: 18px;
+      }
+
+      .content {
+        padding: var(--space-md);
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-tabs {
+        display: none;
+      }
+    }
+
+    /* ===== UTILITY ===== */
+    .mb-lg { margin-bottom: var(--space-lg); }
+    .mt-lg { margin-top: var(--space-lg); }
+    .text-center { text-align: center; }
+    .text-secondary { color: var(--color-text-secondary); }
+    .hidden { display: none !important; }
+
+    /* ===== CAMERA PREVIEW ===== */
+    #camera-preview {
+      width: 100%;
+      max-width: 400px;
+      border-radius: var(--radius-md);
+      margin: var(--space-lg) 0;
+    }
+
+    .camera-container {
+      position: relative;
+      background: #000;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: var(--space-lg) 0;
+    }
+
+    .camera-container video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== TOAST NOTIFICATIONS ===== */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .toast {
+      background: var(--color-bg-card);
+      padding: var(--space-lg);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      min-width: 300px;
+      animation: slideInRight 300ms ease-out;
+    }
+
+    .toast.success { border-left: 4px solid var(--color-success); }
+    .toast.error { border-left: 4px solid var(--color-danger); }
+    .toast.info { border-left: 4px solid var(--color-secondary); }
+
+    @keyframes slideInRight {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="header">
+      <h1>📱 E-ABSENSI RM</h1>
+      <div class="header-actions">
+        <span id="user-name" style="font-size: 14px;">—</span>
+        <button onclick="toggleDarkMode()">🌓</button>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="nav-tabs" id="nav-tabs"></div>
+
+    <div class="content" id="content"></div>
+
+    <div class="bottom-nav" id="bottom-nav"></div>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal" id="camera-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>📷 Ambil Foto</h2>
+        <button class="modal-close" onclick="closeCameraModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="camera-container">
+          <video id="camera-video" playsinline autoplay></video>
+        </div>
+        <div style="margin: var(--space-lg) 0; text-align: center;">
+          <small class="text-secondary">Lokasi: <span id="location-status">—</span></small>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeCameraModal()">Batal</button>
+          <button class="btn btn-primary" onclick="takePhoto()">📸 Ambil Foto</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="photo-preview-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Pratinjau Foto</h2>
+        <button class="modal-close" onclick="closePhotoModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <img id="photo-preview" src="" alt="Preview" style="width: 100%; border-radius: var(--radius-md); margin-bottom: var(--space-lg);">
+        <small class="text-secondary" id="photo-info">—</small>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="retakePhoto()">Ambil Ulang</button>
+        <button class="btn btn-primary" onclick="submitAbsensi()">✅ Konfirmasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    // ============================================================================
+    // KONFIGURASI & GLOBAL STATE
+    // ============================================================================
+
+    const CONFIG = {
+      GAS_API_URL: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec',
+      USE_MOCK: false
+    };
+
+    const STATE = {
+      user: null,
+      token: null,
+      currentPage: 'dashboard',
+      currentLocation: { lat: 0, long: 0 },
+      currentPhoto: null,
+      currentAbsenType: 'masuk'
+    };
+
+    const PAGES = {
+      karyawan: ['dashboard', 'izin', 'riwayat'],
+      admin: ['monitoring', 'laporan', 'rekap', 'approval', 'setting']
+    };
+
+    // ============================================================================
+    // API LAYER
+    // ============================================================================
+
+    const API = {
+      async call(action, payload = {}) {
+        try {
+          const response = await fetch(CONFIG.GAS_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: action,
+              token: STATE.token,
+              payload: payload
+            })
+          });
+
+          const data = await response.json();
+          if (!data.ok) {
+            throw new Error(data.error?.message || 'Terjadi kesalahan');
+          }
+          return data.data;
+        } catch (err) {
+          showToast(err.message, 'error');
+          throw err;
+        }
+      }
+    };
+
+    // ============================================================================
+    // AUTH & USER MANAGEMENT
+    // ============================================================================
+
+    async function login(username, pin) {
+      try {
+        const result = await API.call('auth.login', { username, pin });
+        STATE.token = result.token;
+        STATE.user = {
+          id: result.id,
+          nama: result.nama,
+          role: result.role,
+          departemen: result.departemen
+        };
+        localStorage.setItem('token', STATE.token);
+        localStorage.setItem('user', JSON.stringify(STATE.user));
+        showLoginPage(false);
+        await initApp();
+      } catch (err) {
+        showToast('Login gagal: ' + err.message, 'error');
+      }
+    }
+
+    function logout() {
+      STATE.user = null;
+      STATE.token = null;
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      showLoginPage(true);
+    }
+
+    async function initApp() {
+      updateUserDisplay();
+      buildNav();
+      await navigateTo(PAGES[STATE.user.role === 'Admin' ? 'admin' : 'karyawan'][0]);
+    }
+
+    function updateUserDisplay() {
+      const el = document.getElementById('user-name');
+      if (STATE.user) {
+        el.textContent = STATE.user.nama || 'User';
+      }
+    }
+
+    // ============================================================================
+    // UI RENDERING
+    // ============================================================================
+
+    function showLoginPage(show) {
+      const content = document.getElementById('content');
+      if (show) {
+        content.innerHTML = `
+          <div style="padding: 2rem; max-width: 400px; margin: auto; margin-top: 4rem;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+              <div style="font-size: 3rem; margin-bottom: 1rem;">📱</div>
+              <h1 style="font-size: 24px; margin-bottom: 0.5rem;">E-ABSENSI RM</h1>
+              <p class="text-secondary">Sistem Absensi Digital</p>
+            </div>
+
+            <div class="card">
+              <div class="form-group">
+                <label>Username / No. HP</label>
+                <input type="text" id="login-username" placeholder="Contoh: Budi / 081234567890">
+              </div>
+
+              <div class="form-group">
+                <label>PIN</label>
+                <input type="password" id="login-pin" placeholder="Masukkan PIN">
+              </div>
+
+              <button class="btn btn-primary btn-block" onclick="handleLogin()">
+                🔐 Login
+              </button>
+
+              <small class="text-secondary" style="display: block; margin-top: 1rem; text-align: center;">
+                Demo: Username 'darurat', PIN lihat console
+              </small>
+            </div>
+          </div>
+        `;
+      } else {
+        // Show app
+      }
+    }
+
+    function handleLogin() {
+      const username = document.getElementById('login-username').value;
+      const pin = document.getElementById('login-pin').value;
+      if (username && pin) {
+        login(username, pin);
+      } else {
+        showToast('Username dan PIN harus diisi', 'error');
+      }
+    }
+
+    function buildNav() {
+      const pages = PAGES[STATE.user.role === 'Admin' ? 'admin' : 'karyawan'];
+      const labels = {
+        dashboard: '🏠 Dashboard',
+        izin: '📋 Izin',
+        riwayat: '📅 Riwayat',
+        monitoring: '👁️ Monitoring',
+        laporan: '📊 Laporan',
+        rekap: '📈 Rekap',
+        approval: '✅ Approval',
+        setting: '⚙️ Setting'
+      };
+
+      const tabsHtml = pages.map(p => `
+        <button class="nav-tab ${p === STATE.currentPage ? 'active' : ''}"
+                onclick="navigateTo('${p}')">${labels[p]}</button>
+      `).join('');
+
+      document.getElementById('nav-tabs').innerHTML = tabsHtml;
+
+      const bottomNavHtml = pages.map(p => `
+        <button class="bottom-nav-item ${p === STATE.currentPage ? 'active' : ''}"
+                onclick="navigateTo('${p}')">${labels[p]}</button>
+      `).join('');
+
+      document.getElementById('bottom-nav').innerHTML = bottomNavHtml;
+    }
+
+    async function navigateTo(page) {
+      STATE.currentPage = page;
+      buildNav();
+
+      const handlers = {
+        dashboard: renderDashboard,
+        izin: renderIzin,
+        riwayat: renderRiwayat,
+        monitoring: renderMonitoring,
+        laporan: renderLaporan,
+        rekap: renderRekap,
+        approval: renderApproval,
+        setting: renderSetting
+      };
+
+      const handler = handlers[page];
+      if (handler) await handler();
+    }
+
+    // ============================================================================
+    // PAGE RENDERERS (KARYAWAN)
+    // ============================================================================
+
+    async function renderDashboard() {
+      const content = document.getElementById('content');
+      content.innerHTML = `
+        <div class="card">
+          <div class="card-title">Selamat pagi, ${STATE.user.nama}</div>
+          <div style="font-size: 48px; text-align: center; margin: var(--space-lg) 0;">
+            <span id="current-time">00:00:00</span>
+          </div>
+          <div class="text-secondary" style="text-align: center; margin-bottom: var(--space-lg);">
+            <span id="current-date">—</span>
+          </div>
+
+          <div class="stat-box" style="text-align: center; margin-bottom: var(--space-lg);">
+            <div class="stat-box-label">Status Hari Ini</div>
+            <div id="status-info" style="margin: var(--space-md) 0; font-size: 16px;">—</div>
+          </div>
+
+          <button class="btn btn-primary btn-block mb-lg" onclick="openCameraModal('masuk')">
+            🟢 ABSEN MASUK
+          </button>
+
+          <button class="btn btn-secondary btn-block" onclick="openCameraModal('pulang')">
+            🔵 ABSEN PULANG
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Menu Cepat</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+            <button class="btn btn-secondary" onclick="navigateTo('izin')">📋 Ajukan Izin</button>
+            <button class="btn btn-secondary" onclick="navigateTo('riwayat')">📅 Riwayat</button>
+          </div>
+        </div>
+      `;
+
+      updateClock();
+      updateDashboardStatus();
+      setInterval(updateClock, 1000);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('current-time').textContent =
+        now.toLocaleTimeString('id-ID', { hour12: false });
+      document.getElementById('current-date').textContent =
+        now.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    async function updateDashboardStatus() {
+      try {
+        const presensi = await API.call('presensi.list', {
+          id_karyawan: STATE.user.id,
+          tanggal_mulai: new Date().toISOString().split('T')[0],
+          tanggal_selesai: new Date().toISOString().split('T')[0]
+        });
+
+        const el = document.getElementById('status-info');
+        if (presensi.length === 0) {
+          el.innerHTML = '<span class="badge badge-warning">Belum Absen Masuk</span>';
+        } else {
+          const p = presensi[0];
+          if (p.jam_pulang) {
+            el.innerHTML = `<span class="badge badge-success">✅ Sudah Pulang (${p.jam_pulang})</span>`;
+          } else {
+            el.innerHTML = `<span class="badge badge-info">📍 Sudah Masuk (${p.jam_masuk})</span>`;
+          }
+        }
+      } catch (err) {
+        // Silent fail
+      }
+    }
+
+    async function renderIzin() {
+      const content = document.getElementById('content');
+      content.innerHTML = `
+        <div class="card">
+          <div class="card-title">Ajukan Izin</div>
+
+          <div class="form-group">
+            <label>Tanggal Izin</label>
+            <input type="date" id="izin-tanggal">
+          </div>
+
+          <div class="form-group">
+            <label>Alasan</label>
+            <select id="izin-alasan">
+              <option value="">— Pilih Alasan —</option>
+              <option value="Sakit">🤒 Sakit</option>
+              <option value="Izin">📋 Izin</option>
+              <option value="Dinas">🏢 Dinas</option>
+              <option value="Lainnya">📌 Lainnya</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Keterangan (minimal 10 karakter)</label>
+            <textarea id="izin-keterangan" placeholder="Jelaskan alasan izin Anda..."></textarea>
+          </div>
+
+          <button class="btn btn-primary btn-block" onclick="submitIzin()">
+            📤 Ajukan Izin
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Pengajuan Saya</div>
+          <div id="izin-history"></div>
+        </div>
+      `;
+
+      await loadIzinHistory();
+    }
+
+    async function loadIzinHistory() {
+      try {
+        const pengajuan = await API.call('pengajuan.list', {
+          id_karyawan: STATE.user.id
+        });
+
+        const el = document.getElementById('izin-history');
+        if (pengajuan.length === 0) {
+          el.innerHTML = '<p class="text-secondary">Belum ada pengajuan.</p>';
+        } else {
+          el.innerHTML = pengajuan.map(p => `
+            <div style="padding: var(--space-md) 0; border-bottom: 1px solid var(--color-border);">
+              <div style="display: flex; justify-content: space-between; align-items: start;">
+                <div>
+                  <strong>${p.alasan}</strong> - ${p.tanggal}
+                  <div class="text-secondary" style="font-size: 12px; margin-top: 4px;">
+                    ${p.keterangan.substring(0, 50)}...
+                  </div>
+                </div>
+                <span class="badge ${
+                  p.status === 'Disetujui' ? 'badge-success' :
+                  p.status === 'Ditolak' ? 'badge-danger' :
+                  'badge-warning'
+                }">${p.status}</span>
+              </div>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        // Silent fail
+      }
+    }
+
+    async function submitIzin() {
+      const tanggal = document.getElementById('izin-tanggal').value;
+      const alasan = document.getElementById('izin-alasan').value;
+      const keterangan = document.getElementById('izin-keterangan').value;
+
+      if (!tanggal || !alasan || keterangan.length < 10) {
+        showToast('Semua field harus diisi dengan benar', 'error');
+        return;
+      }
+
+      try {
+        await API.call('pengajuan.kirim', { tanggal_izin: tanggal, alasan, keterangan });
+        showToast('✅ Izin berhasil diajukan', 'success');
+        document.getElementById('izin-tanggal').value = '';
+        document.getElementById('izin-alasan').value = '';
+        document.getElementById('izin-keterangan').value = '';
+        await loadIzinHistory();
+      } catch (err) {
+        // Error shown via showToast
+      }
+    }
+
+    async function renderRiwayat() {
+      const content = document.getElementById('content');
+      content.innerHTML = `
+        <div class="card">
+          <div class="card-title">Filter Periode</div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+            <label style="margin: 0;">
+              <input type="radio" name="period" value="today" checked> Hari Ini
+            </label>
+            <label style="margin: 0;">
+              <input type="radio" name="period" value="week"> Minggu Ini
+            </label>
+            <label style="margin: 0;">
+              <input type="radio" name="period" value="month"> Bulan Ini
+            </label>
+            <label style="margin: 0;">
+              <input type="radio" name="period" value="custom"> Custom
+            </label>
+          </div>
+
+          <div id="custom-range" style="display: none; margin-top: var(--space-lg);">
+            <div class="form-group">
+              <label>Dari Tanggal</label>
+              <input type="date" id="riwayat-dari">
+            </div>
+            <div class="form-group">
+              <label>Sampai Tanggal</label>
+              <input type="date" id="riwayat-sampai">
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block" onclick="loadRiwayat()">
+            🔍 Cari
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Riwayat Absensi</div>
+          <div id="riwayat-table"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Ringkasan Bulan Ini</div>
+          <div id="summary-stats"></div>
+        </div>
+      `;
+
+      document.querySelectorAll('input[name="period"]').forEach(el => {
+        el.addEventListener('change', (e) => {
+          document.getElementById('custom-range').style.display =
+            e.target.value === 'custom' ? 'block' : 'none';
+        });
+      });
+
+      await loadRiwayat();
+    }
+
+    async function loadRiwayat() {
+      // TBD: implementasi load riwayat dengan filter
+      showToast('Fitur riwayat sedang dikembangkan', 'info');
+    }
+
+    // ============================================================================
+    // PAGE RENDERERS (ADMIN)
+    // ============================================================================
+
+    async function renderMonitoring() {
+      const content = document.getElementById('content');
+      content.innerHTML = `
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));">
+          <div class="stat-box">
+            <div class="stat-box-label">Hadir</div>
+            <div class="stat-box-value">8</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-label">Telat</div>
+            <div class="stat-box-value" style="color: #FFC107;">2</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-label">Izin</div>
+            <div class="stat-box-value" style="color: #2196F3;">1</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-label">Alpa</div>
+            <div class="stat-box-value" style="color: #F44336;">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Monitoring Hari Ini</div>
+          <div id="monitoring-table" style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama</th>
+                  <th>Depart</th>
+                  <th>Jam Masuk</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="monitoring-body">
+                <tr><td colspan="4" class="text-center text-secondary">Memuat...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // Auto-refresh setiap 30 detik
+      await loadMonitoring();
+      setInterval(loadMonitoring, 30000);
+    }
+
+    async function loadMonitoring() {
+      // TBD: implementasi load monitoring live
+    }
+
+    async function renderLaporan() {
+      const content = document.getElementById('content');
+      content.innerHTML = `<p>Halaman Laporan - TBD</p>`;
+    }
+
+    async function renderRekap() {
+      const content = document.getElementById('content');
+      content.innerHTML = `<p>Halaman Rekap - TBD</p>`;
+    }
+
+    async function renderApproval() {
+      const content = document.getElementById('content');
+      content.innerHTML = `<p>Halaman Approval Izin - TBD</p>`;
+    }
+
+    async function renderSetting() {
+      const content = document.getElementById('content');
+      content.innerHTML = `<p>Halaman Pengaturan - TBD</p>`;
+    }
+
+    // ============================================================================
+    // CAMERA & GEOLOCATION
+    // ============================================================================
+
+    async function openCameraModal(type) {
+      STATE.currentAbsenType = type;
+
+      // Request geolocation
+      if (!navigator.geolocation) {
+        showToast('Browser Anda tidak mendukung geolocation', 'error');
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          STATE.currentLocation = {
+            lat: pos.coords.latitude,
+            long: pos.coords.longitude
+          };
+          document.getElementById('location-status').textContent =
+            `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
+        },
+        (err) => {
+          showToast('Lokasi tidak dapat diakses: ' + err.message, 'error');
+        }
+      );
+
+      // Open camera
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }
+        });
+
+        const video = document.getElementById('camera-video');
+        video.srcObject = stream;
+        video.play();
+
+        document.getElementById('camera-modal').classList.add('active');
+      } catch (err) {
+        showToast('Kamera tidak dapat diakses: ' + err.message, 'error');
+      }
+    }
+
+    function closeCameraModal() {
+      const video = document.getElementById('camera-video');
+      if (video.srcObject) {
+        video.srcObject.getTracks().forEach(track => track.stop());
+      }
+      document.getElementById('camera-modal').classList.remove('active');
+    }
+
+    function takePhoto() {
+      const video = document.getElementById('camera-video');
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0);
+
+      STATE.currentPhoto = canvas.toDataURL('image/jpeg', 0.8);
+
+      document.getElementById('photo-preview').src = STATE.currentPhoto;
+      document.getElementById('photo-info').textContent =
+        `Lokasi: ${STATE.currentLocation.lat.toFixed(4)}, ${STATE.currentLocation.long.toFixed(4)}`;
+
+      document.getElementById('camera-modal').classList.remove('active');
+      document.getElementById('photo-preview-modal').classList.add('active');
+    }
+
+    function retakePhoto() {
+      document.getElementById('photo-preview-modal').classList.remove('active');
+      openCameraModal(STATE.currentAbsenType);
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photo-preview-modal').classList.remove('active');
+    }
+
+    async function submitAbsensi() {
+      if (!STATE.currentPhoto || !STATE.currentLocation.lat) {
+        showToast('Data tidak lengkap', 'error');
+        return;
+      }
+
+      try {
+        await API.call('presensi.absen', {
+          tipe: STATE.currentAbsenType,
+          foto_base64: STATE.currentPhoto,
+          lat: STATE.currentLocation.lat,
+          long: STATE.currentLocation.long
+        });
+
+        showToast(`✅ ${STATE.currentAbsenType === 'masuk' ? 'Absen Masuk' : 'Absen Pulang'} Berhasil`, 'success');
+        closePhotoModal();
+        await updateDashboardStatus();
+      } catch (err) {
+        // Error shown via showToast
+      }
+    }
+
+    // ============================================================================
+    // UTILITY FUNCTIONS
+    // ============================================================================
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('dark-mode', document.body.classList.contains('dark-mode'));
+    }
+
+    // ============================================================================
+    // INITIALIZATION
+    // ============================================================================
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Load dark mode preference
+      if (localStorage.getItem('dark-mode') === 'true') {
+        document.body.classList.add('dark-mode');
+      }
+
+      // Check if user is logged in
+      const savedToken = localStorage.getItem('token');
+      const savedUser = localStorage.getItem('user');
+
+      if (savedToken && savedUser) {
+        STATE.token = savedToken;
+        STATE.user = JSON.parse(savedUser);
+        showLoginPage(false);
+        await initApp();
+      } else {
+        showLoginPage(true);
+      }
+    });
+  </script>
+</body>
+</html>
